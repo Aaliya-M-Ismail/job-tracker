@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Listings Aggregator & Tracker</title>
+  <meta name="description" content="A real-time job aggregator and application tracker powered by Python, Scrapy, Selenium, and MongoDB.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Header Banner -->
+    <header class="navbar">
+      <div class="brand">
+        <div class="logo-icon">💼</div>
+        <div class="brand-text">
+          <h1>Job Tracker</h1>
+          <span class="badge-subtitle">Aggregator & Pipeline</span>
+        </div>
+      </div>
+      
+      <div class="nav-actions">
+        <button id="refresh-btn" class="btn btn-secondary">
+          <span class="btn-icon" id="refresh-icon">🔄</span>
+          <span id="refresh-text">Refresh Jobs</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Filter Bar Card -->
+      <section class="glass-card filter-card">
+        <div class="filter-header">
+          <h2>Filter & Search</h2>
+          <span id="job-count-badge" class="count-badge">0 Jobs Found</span>
+        </div>
+        
+        <form id="filter-form" class="filter-form" onsubmit="event.preventDefault();">
+          <div class="input-group">
+            <label for="keyword-input">Keyword / Title</label>
+            <input type="text" id="keyword-input" placeholder="e.g. Developer, Python, Engineer..." autocomplete="off">
+          </div>
+
+          <div class="input-group">
+            <label for="location-input">Location</label>
+            <input type="text" id="location-input" placeholder="e.g. Stewartbury, AA..." autocomplete="off">
+          </div>
+
+          <div class="input-group">
+            <label for="date-input">Posted On or After</label>
+            <input type="date" id="date-input">
+          </div>
+
+          <div class="filter-actions">
+            <button type="submit" id="search-btn" class="btn btn-primary">Search</button>
+            <button type="button" id="reset-btn" class="btn btn-outline">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Results Grid Container -->
+      <section class="results-section">
+        <div id="loading-spinner" class="loading-state hidden">
+          <div class="spinner"></div>
+          <p>Fetching listings...</p>
+        </div>
+
+        <div id="error-banner" class="alert alert-error hidden"></div>
+
+        <div id="jobs-grid" class="jobs-grid">
+          <!-- Job cards populated via JS -->
+        </div>
+
+        <div id="empty-state" class="empty-state hidden">
+          <div class="empty-icon">🔍</div>
+          <h3>No Job Listings Found</h3>
+          <p>Try refining your search terms or click "Refresh Jobs" to pull the latest listings.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>Job Listings Aggregator & Tracker &bull; Powered by Scrapy, Selenium, Flask & MongoDB</p>
+    </footer>
+  </div>
+
+  <!-- Job Detail Modal -->
+  <div id="detail-modal" class="modal-backdrop hidden">
+    <div class="modal-content glass-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Job Title</h3>
+        <button id="modal-close-btn" class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta-row">
+          <span id="modal-company" class="meta-tag company-tag">Company</span>
+          <span id="modal-location" class="meta-tag location-tag">Location</span>
+          <span id="modal-date" class="meta-tag date-tag">Date</span>
+          <span id="modal-source" class="meta-tag source-tag">Source</span>
+        </div>
+        <div class="modal-description-box">
+          <h4>Job Description</h4>
+          <p id="modal-description">Full job description text will load here...</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a id="modal-apply-btn" href="#" target="_blank" class="btn btn-primary">Apply Now ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
